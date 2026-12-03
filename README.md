@@ -14,6 +14,13 @@ AMBER  ──── RescueAsync / StartFixBranchAsync ────────�
 RED    ──── original error preserved ───────────────────────► Failure
 ```
 
+## What's new in v1.1.0
+
+- Adds .NET 10 and .NET 11 targets while retaining .NET 8 and updates MonadicSharp to 1.6.0.
+- `ErrorPredicates.HasAnyCode` now takes a case-insensitive snapshot of the supplied codes. Mutating the original array after creating the predicate does not change what it matches.
+
+[GitHub release](https://github.com/Danny4897/MonadicSharp.Recovery/releases/tag/v1.1.0) · [NuGet](https://www.nuget.org/packages/MonadicSharp.Recovery/1.1.0)
+
 ## Install
 
 ```bash
@@ -148,6 +155,11 @@ await pipeline
         when:     ErrorPredicates.HasCode(AiError.InvalidOutputCode),
         recovery: (error, attempt) => RepairOutputAsync(error, attempt));
 ```
+
+## Requirements
+
+- Package targets: .NET 8, .NET 10 and .NET 11.
+- [MonadicSharp](https://www.nuget.org/packages/MonadicSharp/1.6.0) ≥ 1.6.0.
 
 ## License
 
