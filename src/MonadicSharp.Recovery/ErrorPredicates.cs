@@ -22,9 +22,17 @@ public static class ErrorPredicates
     public static Func<Error, bool> HasCode(string code) =>
         e => e.HasCode(code);
 
-    /// <summary>Matches errors with any of the provided codes (OR semantics).</summary>
-    public static Func<Error, bool> HasAnyCode(params string[] codes) =>
-        e => codes.Any(e.HasCode);
+    /// <summary>Matches errors by code, using a case-insensitive snapshot of the supplied codes.</summary>
+    public static Func<Error, bool> HasAnyCode(params string[] codes)
+    {
+        ArgumentNullException.ThrowIfNull(codes);
+#if NET11_0_OR_GREATER
+        HashSet<string> allowedCodes = [with(StringComparer.OrdinalIgnoreCase), .. codes];
+#else
+        var allowedCodes = new HashSet<string>(codes, StringComparer.OrdinalIgnoreCase);
+#endif
+        return error => allowedCodes.Contains(error.Code);
+    }
 
     /// <summary>Matches errors of a specific <see cref="ErrorType"/>.</summary>
     public static Func<Error, bool> IsOfType(ErrorType type) =>
