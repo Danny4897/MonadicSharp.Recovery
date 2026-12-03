@@ -49,3 +49,14 @@ features:
     title: Composable
     details: Recovery operators chain naturally with MonadicSharp Bind/Map. No wrapping, no unwrapping — the amber track is transparent to the rest of your pipeline.
 ---
+
+<div class="vp-doc" style="max-width: 1152px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 64px) 48px;">
+
+## What's new in v1.1.0
+
+- Adds .NET 10 and .NET 11 targets while retaining .NET 8 and updates MonadicSharp to 1.6.0.
+- `ErrorPredicates.HasAnyCode` now takes a case-insensitive snapshot of the supplied codes. Mutating the original array after creating the predicate does not change what it matches.
+
+[GitHub release](https://github.com/Danny4897/MonadicSharp.Recovery/releases/tag/v1.1.0) · [NuGet](https://www.nuget.org/packages/MonadicSharp.Recovery/1.1.0) · [MonadicSharp Core](https://danny4897.github.io/MonadicSharp/)
+
+</div>
